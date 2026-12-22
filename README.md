@@ -3,6 +3,7 @@
   <h1>小莫助手 · rayneo-io-amox-assistant</h1>
   <p>戴着雷鸟 iO，用语音和自己的 Orca Bot 对话，在眼镜上读回复。</p>
   <p><strong>1.0 开发预览版</strong> · 国行原厂固件 · TypeScript · RayNeo rApp · <a href="LICENSE">MITNC-1.0</a></p>
+  <p><a href="https://github.com/gfgghgftgffg/rayneo-io-amox-assistant/releases/download/v1.0.0/rayneo-io-amox-assistant-v1.0.0-relay.rpk"><strong>下载 v1.0.0 安装包</strong></a> · <a href="https://github.com/gfgghgftgffg/rayneo-io-amox-assistant/releases/tag/v1.0.0">发布说明与校验值</a> · <a href="docs/SOUL.md">Bot 人设示例</a></p>
 </div>
 
 > **你说**　“帮我看看昨晚的任务跑完了吗？”<br>
@@ -15,6 +16,13 @@
 
 > [!IMPORTANT]
 > 当前构建为 **`1.0.0+11`**，使用开发签名。请先从手机 Park → 我的 → 打开。**退出后能否单靠眼镜再次启动，尚未验证通过**。“记住配对”只负责应用启动后的重连。锁屏、蜂窝网络和不同固件的实测范围见[验证表](docs/VALIDATION.md)。
+
+## 直接安装
+
+1. 下载上方的 **Relay 安装包（.rpk）**，不要下载 GitHub 自动生成的 Source code。预编译包只允许连接 `edge.relay.orca.dev`，不含配对信息。
+2. 按[雷鸟开发指南](https://open.rayneo.cn/portal/guide/index.html#debug)开启开发者模式，在手机 DevTool 导入 RPK，从 Park → 我的打开小莫助手。
+3. 在电脑 Orca 中打开 Bot 主会话，生成 [Relay 手机配对码](https://orca.dev/docs/mobile#pairing)。先点“仅查看配对主机名（不连接）”确认主机名；若不同或使用局域网直连，请按下方[源码构建步骤](#从源码开始)打包。
+4. 点“扫码配对”，扫描有效邀请，选择电脑和会话。可选的 [SOUL.md](docs/SOUL.md) 用于配置 Orca Bot，不用导入眼镜，也不会自动修改现有 Bot。
 
 ## 日常使用
 
@@ -42,7 +50,7 @@ npm run validate
 
 ### 1. 确认连接主机
 
-雷鸟要求在打包时列出允许访问的主机。仓库默认不内置任何人的主机地址。已确认自己的 Relay Cell 主机名或直连 IPv4，可以直接跳到第 2 步。
+雷鸟要求在打包时列出允许访问的主机。源码默认构建不内置主机地址，预编译 Relay 包则单独指定主机。已确认自己的 Relay Cell 主机名或直连 IPv4，可以直接跳到第 2 步。
 
 ```sh
 npm run build
