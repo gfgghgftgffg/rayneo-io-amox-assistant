@@ -1,0 +1,30 @@
+{
+  "name": "rayneo-io-amox-assistant",
+  "version": "1.0.0",
+  "description": "雷鸟 iO 眼镜上的 Orca Bot 语音对话客户端",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "engines": {
+    "node": "^22.18.0 || >=24.11.0"
+  },
+  "scripts": {
+    "resources": "rapp resources",
+    "test": "node --test test/*.test.mjs",
+    "validate": "node src/orca/prepare-nacl.mjs --check && npm run check && npm run lint && npm test",
+    "verify": "rapp verify build/rayneo-io-amox-assistant.rpk --json",
+    "lint": "rapp lint",
+    "check": "rapp check",
+    "build": "rapp build --output build/rayneo-io-amox-assistant.rpk",
+    "build:host": "node scripts/build-host.mjs",
+    "build:release": "rapp build --mode release",
+    "dev": "rapp dev"
+  },
+  "devDependencies": {
+    "@rayneo/rapp-pack": "1.0.0"
+  },
+  "dependencies": {
+    "@noble/hashes": "1.8.0",
+    "tweetnacl": "1.0.3"
+  }
+}

@@ -1,0 +1,4 @@
+# Keep generated source checks byte-for-byte stable on Windows and Linux.
+* text=auto eol=lf
+*.png binary
+*.rpk binary

@@ -1,0 +1,26 @@
+# Generated files and machine-specific builds
+node_modules/
+build/
+coverage/
+*.rpk
+*.log
+*.tsbuildinfo
+
+# Local references, host lists, signing and pairing material
+.local/
+.rapp/
+.env*
+signing*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.spki.der
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

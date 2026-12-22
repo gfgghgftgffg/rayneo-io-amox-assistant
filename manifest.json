@@ -1,0 +1,9 @@
+{
+  "package": "com.amox.assistant",
+  "version": "1.0.0+11",
+  "name": "@string/app_name",
+  "lang": "system",
+  "icon": "res/icon_override.png",
+  "permissions": ["microphone", "camera", "network"],
+  "scenes": { "glasses": "flexible", "phone": "flexible" }
+}
